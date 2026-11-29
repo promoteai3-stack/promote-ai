@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="PROMOTE AI helps businesses across India get noticed with creative posters, promotional videos and social media content.">
+<meta name="theme-color" content="#090d1b">
+<title>PROMOTE AI — Make Your Business Impossible to Ignore</title>
+<style>
+:root{--bg:#090d1b;--bg2:#0e1427;--card:#111a30;--card2:#151f38;--ink:#f7f8ff;--muted:#a9b3ca;--line:rgba(173,190,230,.15);--purple:#8b5cf6;--cyan:#31e6c2;--pink:#f472b6;--radius:22px;--shadow:0 22px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.6;overflow-x:hidden}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.container{width:min(1160px,92%);margin:auto}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 12% 8%,rgba(139,92,246,.16),transparent 30%),radial-gradient(circle at 90% 30%,rgba(49,230,194,.10),transparent 28%),linear-gradient(180deg,#090d1b,#0b1020 60%,#090d1b)}
+header{position:sticky;top:0;z-index:20;background:rgba(9,13,27,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:950;font-size:21px;letter-spacing:.7px}.brandmark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--purple),#4c8cff 55%,var(--cyan));display:grid;place-items:center;box-shadow:0 8px 24px #8b5cf655}.brandmark svg{width:22px}.brand span{color:var(--cyan)}.navlinks{display:flex;gap:28px;color:var(--muted);font-size:14px}.navlinks a:hover{color:white}.nav-actions{display:flex;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;border-radius:13px;padding:12px 18px;background:linear-gradient(110deg,var(--purple),#547dff);color:white;font-weight:800;cursor:pointer;box-shadow:0 10px 28px rgba(105,85,235,.25);transition:.2s transform,.2s filter}.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}.btn.secondary{background:rgba(255,255,255,.04);border-color:var(--line);box-shadow:none}.btn.small{padding:9px 13px;font-size:13px}.menu-btn{display:none;background:transparent;color:white;border:1px solid var(--line);border-radius:10px;padding:8px 11px}
+.hero{padding:88px 0 76px;position:relative}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid rgba(49,230,194,.25);background:rgba(49,230,194,.07);border-radius:999px;color:#9af5e3;font-size:11px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 13px var(--cyan)}
+h1{font-size:clamp(43px,6vw,72px);letter-spacing:-2.7px;line-height:1.02;margin:22px 0 20px;font-weight:950}h1 .gradient{background:linear-gradient(100deg,#b7a2ff,#65caff 55%,#72f3d2);-webkit-background-clip:text;background-clip:text;color:transparent}.hero-copy{font-size:18px;color:var(--muted);max-width:590px}.hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin:28px 0 25px}.trustline{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}.avatars{display:flex}.avatars i{font-style:normal;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--bg);margin-left:-6px;background:linear-gradient(135deg,#f0abfc,#818cf8);font-size:12px}.avatars i:first-child{margin-left:0}
+.hero-visual{position:relative;min-height:470px;display:grid;place-items:center}.glow{position:absolute;width:330px;height:330px;border-radius:50%;background:linear-gradient(135deg,#8055f8,#24d8bd);filter:blur(90px);opacity:.22}.dashboard{position:relative;width:min(100%,470px);border:1px solid rgba(190,203,240,.2);border-radius:25px;padding:18px;background:linear-gradient(145deg,rgba(26,37,66,.94),rgba(13,20,39,.97));box-shadow:var(--shadow);transform:rotate(1.5deg)}.dash-top{display:flex;align-items:center;justify-content:space-between;padding:3px 3px 15px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}.live{color:#8af1d7;background:#1b554c66;border-radius:99px;padding:5px 9px}.dash-title{font-size:19px;font-weight:850;margin:17px 0 12px}.creative{height:220px;border-radius:17px;overflow:hidden;position:relative;background:linear-gradient(135deg,#6139d8,#2d8bd7 57%,#18b99f);padding:24px;display:flex;flex-direction:column;justify-content:space-between}.creative:before,.creative:after{content:"";position:absolute;border:1px solid #ffffff45;border-radius:50%;width:250px;height:250px;right:-80px;top:-110px}.creative:after{width:170px;height:170px;right:40px;top:80px}.creative small,.creative strong,.creative span{position:relative;z-index:1}.creative small{font-size:10px;letter-spacing:2px;font-weight:900}.creative strong{font-size:35px;line-height:1.02;max-width:250px;letter-spacing:-1px}.creative span{font-size:12px;font-weight:700}.dash-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px}.stat{background:#ffffff08;border:1px solid var(--line);padding:11px;border-radius:12px}.stat b{display:block;font-size:17px}.stat span{font-size:10px;color:var(--muted)}.float-chip{position:absolute;z-index:2;background:#17233c;border:1px solid var(--line);box-shadow:var(--shadow);padding:12px 15px;border-radius:14px;font-size:12px}.float-chip b{display:block;font-size:15px}.chip-one{left:-15px;top:65px}.chip-two{right:-8px;bottom:55px}
+.section{padding:82px 0}.section.alt{background:linear-gradient(180deg,transparent,rgba(17,26,48,.62),transparent)}.section-head{text-align:center;max-width:690px;margin:0 auto 38px}.kicker{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase}.section-head h2{font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-1.3px;margin:10px 0}.section-head p{color:var(--muted);margin:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.service-card,.step-card,.feature-card{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,rgba(21,31,56,.9),rgba(14,21,39,.9));padding:25px;transition:.25s transform,.25s border-color}.service-card:hover,.feature-card:hover{transform:translateY(-5px);border-color:#7b6af0aa}.service-icon{width:49px;height:49px;border-radius:15px;display:grid;place-items:center;font-size:23px;background:linear-gradient(135deg,#8159f244,#25d9c044);border:1px solid #a59bff2a}.service-card h3{font-size:20px;margin:18px 0 5px}.service-card p{color:var(--muted);font-size:14px;min-height:45px}.price{font-size:34px;font-weight:950;letter-spacing:-1px;margin:16px 0 3px}.price small{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:0}.service-card ul{padding:0;list-style:none;color:#c4cde0;font-size:13px;margin:17px 0 22px}.service-card li{margin:9px 0}.service-card li:before{content:"✓";color:var(--cyan);font-weight:900;margin-right:9px}.service-card .btn{width:100%}.popular{border-color:#8b5cf6aa;position:relative}.popular-label{position:absolute;right:18px;top:18px;color:#d7ccff;background:#7655e344;padding:5px 9px;border-radius:99px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.6px}
+.process{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.step-card{padding:23px}.step-no{font-size:12px;font-weight:900;color:var(--cyan);letter-spacing:1px}.step-card h3{margin:10px 0 5px}.step-card p{margin:0;color:var(--muted);font-size:14px}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.feature-card{display:flex;gap:15px;align-items:flex-start}.feature-card .service-icon{flex:0 0 48px}.feature-card h3{margin:0 0 4px;font-size:17px}.feature-card p{margin:0;color:var(--muted);font-size:13px}
+.order-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:35px;align-items:start}.order-copy h2{font-size:clamp(31px,4vw,45px);letter-spacing:-1.5px;line-height:1.1;margin:13px 0}.order-copy p{color:var(--muted)}.order-points{list-style:none;padding:0;color:#d1d9e9;font-size:14px}.order-points li{margin:12px 0}.order-points li:before{content:"✦";color:var(--cyan);margin-right:10px}
+.form-card{background:linear-gradient(145deg,#17233d,#10182b);border:1px solid var(--line);border-radius:24px;padding:27px;box-shadow:var(--shadow)}.form-card h3{margin:0 0 5px;font-size:22px}.form-card>p{margin:0 0 18px;color:var(--muted);font-size:13px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.field.full{grid-column:1/-1}.field label{display:block;font-size:12px;color:#d2daeb;margin:12px 0 6px}.field input,.field select,.field textarea{width:100%;border:1px solid #35435e;background:#0b1325;color:white;border-radius:11px;padding:12px 13px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#8b75ff;box-shadow:0 0 0 3px #8b5cf622}.field textarea{min-height:90px;resize:vertical}.field select option{background:#10182b}.form-card button{width:100%;margin-top:17px}.form-note{font-size:11px!important;color:#8996b1!important;margin:12px 0 0!important}.message{display:none;margin-top:13px;padding:12px;border-radius:11px;background:#174b4055;border:1px solid #31e6c255;color:#a5f5df;font-size:13px}
+.faq-list{max-width:800px;margin:auto;display:grid;gap:11px}.faq{border:1px solid var(--line);background:#111a2d;border-radius:15px;overflow:hidden}.faq button{width:100%;background:transparent;border:0;color:white;text-align:left;padding:18px 20px;display:flex;justify-content:space-between;gap:15px;font-weight:750;cursor:pointer}.faq-answer{display:none;padding:0 20px 18px;color:var(--muted);font-size:14px}.faq.open .faq-answer{display:block}.faq button span:last-child{color:var(--cyan);font-size:20px}
+.cta{border:1px solid #8b5cf655;border-radius:25px;padding:36px;background:radial-gradient(circle at 85% 20%,#20c9b533,transparent 30%),linear-gradient(120deg,#211a49,#142944);display:flex;justify-content:space-between;align-items:center;gap:25px}.cta h2{font-size:30px;line-height:1.15;margin:0 0 7px}.cta p{color:#bdc7dc;margin:0}
+footer{border-top:1px solid var(--line);padding:30px 0 24px;color:var(--muted);font-size:13px}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-brand{font-weight:900;color:white;font-size:17px}.footer-links{display:flex;gap:18px}.disclaimer{font-size:11px;color:#77839d;margin-top:18px;max-width:850px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:850px){.navlinks{display:none}.menu-btn{display:block}.nav-actions>.btn{display:none}.nav.open .navlinks{display:flex;position:absolute;top:75px;left:0;right:0;padding:18px 5%;background:#0d1427;flex-direction:column;gap:16px;border-bottom:1px solid var(--line)}.hero{padding:58px 0 50px}.hero-grid,.order-wrap{grid-template-columns:1fr}.hero-visual{min-height:420px}.chip-one{left:0}.chip-two{right:0}.grid3{grid-template-columns:1fr 1fr}.process{grid-template-columns:1fr}.section{padding:62px 0}}
+@media(max-width:560px){.grid3,.why-grid{grid-template-columns:1fr}.hero-visual{min-height:360px}.dashboard{padding:13px}.creative{height:185px}.creative strong{font-size:29px}.float-chip{font-size:10px;padding:9px}.chip-one{top:24px}.chip-two{bottom:18px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.form-card{padding:20px}.cta{display:block;padding:26px}.cta .btn{margin-top:18px}.trustline{align-items:flex-start}.section-head{margin-bottom:28px}h1{letter-spacing:-1.8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="container nav" id="nav">
+  <a class="brand" href="#home"><span class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 10-13h-7l0-7Z"/></svg></span> PROMOTE<span>AI</span></a>
+  <nav class="navlinks" aria-label="Main navigation"><a href="#services">Services</a><a href="#process">How it works</a><a href="#why">Why us</a><a href="#faq">FAQ</a></nav>
+  <div class="nav-actions"><a class="btn small" href="#contact">Get started <span>↗</span></a><button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button></div>
+ </div>
+</header>
+
+<main id="home">
+<section class="hero">
+ <div class="container hero-grid">
+  <div class="reveal visible">
+   <span class="eyebrow"><i class="dot"></i> CREATIVE GROWTH FOR INDIAN BUSINESSES</span>
+   <h1>Make your business <span class="gradient">impossible to ignore.</span></h1>
+   <p class="hero-copy">Turn your products and services into scroll-stopping promotions. Get professional posters, short promo videos and social media creatives — without the agency-sized price tag.</p>
+   <div class="hero-buttons"><a class="btn" href="#contact">Start your promotion <span>→</span></a><a class="btn secondary" href="#services">Explore packages</a></div>
+   <div class="trustline"><div class="avatars"><i>✦</i><i>AI</i><i>★</i></div><span>Made for local shops, startups and growing brands across India.</span></div>
+  </div>
+  <div class="hero-visual reveal visible">
+   <div class="glow"></div>
+   <div class="float-chip chip-one">⚡ <b>Fast creative ideas</b><span>Made for your brand</span></div>
+   <div class="dashboard">
+    <div class="dash-top"><b>✦ PROMOTION STUDIO</b><span class="live">● CREATIVE PREVIEW</span></div>
+    <div class="dash-title">Your next big campaign starts here.</div>
+    <div class="creative"><small>YOUR BRAND · YOUR STORY</small><strong>GROW BIG.<br>GET NOTICED.</strong><span>Make every scroll count ↗</span></div>
+    <div class="dash-stats"><div class="stat"><b>01</b><span>Poster design</span></div><div class="stat"><b>02</b><span>Promo video</span></div><div class="stat"><b>03</b><span>Social content</span></div></div>
+   </div>
+   <div class="float-chip chip-two">✧ <b>One brand. More impact.</b><span>Creative content that speaks</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="section alt" id="services">
+ <div class="container">
+  <div class="section-head reveal"><span class="kicker">Simple packages · Clear pricing</span><h2>Big ideas. Small-business friendly.</h2><p>Pick the creative support you need. We’ll confirm the exact deliverables before starting your order.</p></div>
+  <div class="grid3">
+   <article class="service-card reveal"><div class="service-icon">🎨</div><h3>Business Poster</h3><p>A polished promotional poster for your offer, product, shop or service.</p><div class="price">₹149 <small>/ starting</small></div><ul><li>One custom poster concept</li><li>Business name and contact details</li><li>Digital social-ready design</li></ul><a class="btn secondary choose" data-service="Business Poster - ₹149" href="#contact">Choose poster →</a></article>
+   <article class="service-card popular reveal"><span class="popular-label">Popular choice</span><div class="service-icon">🎬</div><h3>Promo Video</h3><p>A short, engaging video to introduce your business or highlight an offer.</p><div class="price">₹299 <small>/ starting</small></div><ul><li>One short promotional video</li><li>Text-led visual storytelling</li><li>Social-media-ready format</li></ul><a class="btn choose" data-service="Promo Video - ₹299" href="#contact">Choose video →</a></article>
+   <article class="service-card reveal"><div class="service-icon">🚀</div><h3>Social Pack</h3><p>Consistent social content to help your business stay visible online.</p><div class="price">₹499 <small>/ starting</small></div><ul><li>Three social media creatives</li><li>Caption suggestions</li><li>Consistent visual direction</li></ul><a class="btn secondary choose" data-service="Social Pack - ₹499" href="#contact">Choose social pack →</a></article>
+  </div>
+  <p style="text-align:center;color:var(--muted);font-size:11px;margin-top:20px">Introductory demo pricing. Final price, scope and delivery timeline are confirmed with you before work begins.</p>
+ </div>
+</section>
+
+<section class="section" id="process">
+ <div class="container">
+  <div class="section-head reveal"><span class="kicker">A simple process</span><h2>From idea to promotion in 3 steps.</h2><p>No complicated process. Just tell us what you want to promote.</p></div>
+  <div class="process">
+   <article class="step-card reveal"><span class="step-no">STEP 01 / BRIEF</span><h3>Tell us about your business</h3><p>Share your business name, product, offer and the audience you want to reach.</p></article>
+   <article class="step-card reveal"><span class="step-no">STEP 02 / CONFIRM</span><h3>Approve the plan</h3><p>We review your request and confirm the creative, package, price and timeline.</p></article>
+   <article class="step-card reveal"><span class="step-no">STEP 03 / CREATE</span><h3>Get your promotion</h3><p>We create your selected content and share the finished digital files with you.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section alt" id="why">
+ <div class="container">
+  <div class="section-head reveal"><span class="kicker">Built for business owners</span><h2>Good promotion should feel simple.</h2><p>Useful creative services for businesses that want to show up professionally online.</p></div>
+  <div class="why-grid">
+   <div class="feature-card reveal"><div class="service-icon">💡</div><div><h3>Ideas tailored to your business</h3><p>Creative direction starts with your product, service and promotion goal.</p></div></div>
+   <div class="feature-card reveal"><div class="service-icon">📱</div><div><h3>Made for social platforms</h3><p>Digital-first content designed with mobile viewing and sharing in mind.</p></div></div>
+   <div class="feature-card reveal"><div class="service-icon">₹</div><div><h3>Easy-to-understand packages</h3><p>Simple starting prices and a clear confirmation before any work begins.</p></div></div>
+   <div class="feature-card reveal"><div class="service-icon">🤝</div><div><h3>Human-reviewed delivery</h3><p>Your brief is reviewed and the deliverables are confirmed with you before production.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="contact">
+ <div class="container order-wrap">
+  <div class="order-copy reveal"><span class="kicker">Let’s make something memorable</span><h2>Ready to put your business in the spotlight?</h2><p>Send a quick enquiry. Tell us what you do and which promotion you’re interested in. We’ll review the details and confirm the next step.</p><ul class="order-points"><li>For shops, services, startups and creators</li><li>Serving businesses across India</li><li>No payment is collected through this demo form</li></ul></div>
+  <div class="form-card reveal">
+   <h3>Start your enquiry</h3><p>Fill in the details below — it only takes a minute.</p>
+   <form id="enquiryForm">
+    <div class="form-grid">
+     <div class="field"><label for="customerName">Your name *</label><input id="customerName" name="name" autocomplete="name" required placeholder="e.g. Rahul Kumar"></div>
+     <div class="field"><label for="mobile">Mobile number *</label><input id="mobile" name="mobile" type="tel" inputmode="numeric" pattern="[0-9+\-\s]{10,15}" required placeholder="10-digit mobile"></div>
+     <div class="field"><label for="businessName">Business name *</label><input id="businessName" name="business" required placeholder="Your business name"></div>
+     <div class="field"><label for="city">City / State *</label><input id="city" name="city" required placeholder="e.g. Patna, Bihar"></div>
+     <div class="field full"><label for="package">Interested package *</label><select id="package" name="package" required><option value="">Select a package</option><option>Business Poster - ₹149</option><option>Promo Video - ₹299</option><option>Social Pack - ₹499</option><option>Custom requirement</option></select></div>
+     <div class="field full"><label for="brief">What would you like to promote?</label><textarea id="brief" name="brief" placeholder="Describe your product, service or offer (optional)"></textarea></div>
+    </div>
+    <button class="btn" type="submit">Submit enquiry securely <span>→</span></button>
+    <div class="message" id="successMessage" role="status" aria-live="polite"></div>
+    <p class="form-note">Demo notice: enquiries are saved only in this browser on this device. They are not sent to PROMOTE AI, and no owner notification is generated yet. Do not enter sensitive information.</p>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section class="section alt" id="faq">
+ <div class="container">
+  <div class="section-head reveal"><span class="kicker">Quick answers</span><h2>Frequently asked questions.</h2><p>Some useful details before you send an enquiry.</p></div>
+  <div class="faq-list">
+   <div class="faq"><button type="button">Who can use PROMOTE AI? <span>+</span></button><div class="faq-answer">Local shops, service providers, startups, creators and other businesses looking for digital promotional creatives can send an enquiry.</div></div>
+   <div class="faq"><button type="button">Are the displayed prices final? <span>+</span></button><div class="faq-answer">The prices shown are introductory starting prices for this demo. The exact scope, final price and delivery time will be confirmed before work starts.</div></div>
+   <div class="faq"><button type="button">How do I place an order? <span>+</span></button><div class="faq-answer">Choose a package and submit the enquiry form. In this demo, the information is stored only in your current browser. A live backend and contact workflow still need to be connected.</div></div>
+   <div class="faq"><button type="button">Can you promote my business across India? <span>+</span></button><div class="faq-answer">The service is intended for businesses across India. Availability and delivery details will be confirmed when your enquiry is reviewed.</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" style="padding-top:10px">
+ <div class="container"><div class="cta reveal"><div><h2>Your business has a story.<br>Let’s help people notice it.</h2><p>Start with a simple promotion enquiry today.</p></div><a class="btn" href="#contact">Get started ↗</a></div></div>
+</section>
+</main>
+
+<footer><div class="container">
+ <div class="footer-row"><div><div class="footer-brand">PROMOTE<span style="color:var(--cyan)"> AI</span></div><div>Creative promotion for growing businesses.</div></div><div class="footer-links"><a href="#services">Services</a><a href="#contact">Enquiry</a><a href="#faq">FAQ</a></div><div>© <span id="year"></span> PROMOTE AI</div></div>
+ <p class="disclaimer">This is an early website demo. Package descriptions and prices are illustrative and must be confirmed before purchase. The enquiry form uses browser-local storage only; it does not transmit customer data to a server. A secure backend, privacy notice, owner notifications and payment provider must be configured before accepting real customer orders.</p>
+</div></footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+const nav=document.getElementById('nav');
+document.getElementById('menuBtn').addEventListener('click',()=>nav.classList.toggle('open'));
+document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+document.querySelectorAll('.choose').forEach(a=>a.addEventListener('click',()=>{document.getElementById('package').value=a.dataset.service;}));
+document.querySelectorAll('.faq button').forEach(btn=>btn.addEventListener('click',()=>{const item=btn.parentElement;item.classList.toggle('open');btn.querySelector('span').textContent=item.classList.contains('open')?'−':'+';}));
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal:not(.visible)').forEach(el=>observer.observe(el));
+document.getElementById('enquiryForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const form=new FormData(this);
+ const enquiry={name:form.get('name'),mobile:form.get('mobile'),business:form.get('business'),city:form.get('city'),package:form.get('package'),brief:form.get('brief'),createdAt:new Date().toISOString()};
+ const key='promote_ai_demo_enquiries';
+ let list=[];try{list=JSON.parse(localStorage.getItem(key)||'[]')}catch(_){}
+ list.push(enquiry);localStorage.setItem(key,JSON.stringify(list));
+ const msg=document.getElementById('successMessage');msg.style.display='block';msg.textContent='Demo enquiry saved on this device. Thank you! The PROMOTE AI team has not received it yet because the live server connection is not configured.';
+ this.reset();
+});
+</script>
+</body>
+</html>
