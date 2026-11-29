@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#090d1b">
+<title>PROMOTE AI — Admin Dashboard</title>
+<style>
+:root{--bg:#090d1b;--ink:#f7f8ff;--muted:#a9b3ca;--line:rgba(173,190,230,.15);--purple:#8b5cf6}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#8b5cf622,transparent 32%),var(--bg);color:var(--ink);font-family:system-ui,Arial,sans-serif;line-height:1.5}
+.wrap{width:min(1100px,92%);margin:32px auto}a{color:#9af5e3}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:24px}h1{font-size:clamp(26px,5vw,38px);margin:0}.muted{color:var(--muted)}
+.card{background:linear-gradient(145deg,#17233d,#10182b);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0}
+label{display:block;margin:12px 0 6px;color:#d2daeb;font-size:13px}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #35435e;background:#0b1325;color:white}
+button{padding:11px 15px;border:0;border-radius:10px;background:linear-gradient(110deg,var(--purple),#547dff);color:white;font-weight:750;cursor:pointer}.danger{background:#8d3448}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{padding:16px;border-radius:13px;background:#ffffff08;border:1px solid var(--line)}.stat b{display:block;font-size:28px}.stat span{color:var(--muted);font-size:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px}th{color:#9af5e3}td small{color:var(--muted)}.status{min-width:140px}.notice{color:#f7d58a;font-size:13px}.hidden{display:none!important}#message{margin-top:12px;color:#9af5e3;white-space:pre-wrap}
+@media(max-width:600px){.stats{grid-template-columns:1fr}.card{padding:16px}}
+</style></head><body><div class="wrap">
+<div class="top"><div><p class="muted" style="margin:0">PROMOTE AI / PRIVATE AREA</p><h1>Admin Dashboard</h1></div><a href="index.html">← Back to website</a></div>
+<section class="card" id="loginCard"><h2>Admin Login</h2><p class="muted">Sign in with the admin email and password created in Supabase Authentication.</p>
+<form id="loginForm"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required>
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+<p style="margin:16px 0 0"><button id="loginButton" type="submit">Sign in</button></p></form><div id="loginMessage" role="status"></div></section>
+<section id="dashboard" class="hidden"><div class="card"><div class="top"><div><h2 style="margin:0">Overview</h2><p class="muted" style="margin:4px 0 0">Live customer enquiries from Supabase</p></div>
+<div class="row"><button id="refreshButton">Refresh</button><button class="danger" id="logoutButton">Log out</button></div></div>
+<div class="stats"><div class="stat"><b id="totalCount">0</b><span>Total enquiries</span></div><div class="stat"><b id="pendingCount">0</b><span>Pending</span></div><div class="stat"><b id="completedCount">0</b><span>Completed</span></div></div></div>
+<div class="card"><h2>Customer enquiries</h2><p class="muted">Update each enquiry status below.</p><div class="table-wrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Mobile</th><th>Business / City</th><th>Package / Brief</th><th>Status</th></tr></thead><tbody id="enquiryRows"><tr><td colspan="6">Loading...</td></tr></tbody></table></div>
+<p class="notice">Keep your admin login secure and log out on shared devices.</p></div></section><div id="message" role="status"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const client=window.supabase.createClient("https://knhxikqgdvgrcccubfoo.supabase.co","sb_publishable_REcVjxVSjw7hF89tgisjaw_kIjgR1Qs");
+const OWNER_UID="0f7a4b7a-c9f2-4346-8011-341e3e1f0189";
+const loginCard=document.getElementById('loginCard'), dashboard=document.getElementById('dashboard'), message=document.getElementById('message');
+function say(t){message.textContent=t||''} function show(on){loginCard.classList.toggle('hidden',on);dashboard.classList.toggle('hidden',!on)}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function load(){
+ say('Loading enquiries...');
+ const {data:u}=await client.auth.getUser();
+ if(!u.user||u.user.id!==OWNER_UID){say('This account is not authorized.');await client.auth.signOut();show(false);return}
+ const {data,error}=await client.from('enquiries').select('*').order('created_at',{ascending:false});
+ if(error){say('Could not load enquiries: '+error.message);return}
+ document.getElementById('totalCount').textContent=data.length;
+ document.getElementById('pendingCount').textContent=data.filter(x=>x.status==='Pending').length;
+ document.getElementById('completedCount').textContent=data.filter(x=>x.status==='Completed').length;
+ const tbody=document.getElementById('enquiryRows');
+ if(!data.length){tbody.innerHTML='<tr><td colspan="6">No enquiries yet. Submit a test enquiry from the website.</td></tr>';say('Database connected. No enquiries yet.');return}
+ tbody.innerHTML=data.map(x=>`<tr><td>${esc(new Date(x.created_at).toLocaleString())}</td><td>${esc(x.customer_name)}</td><td><a href="tel:${encodeURIComponent(x.mobile||'')}">${esc(x.mobile)}</a></td><td>${esc(x.business_name)}<br><small>${esc(x.city_state)}</small></td><td>${esc(x.package)}<br><small>${esc(x.brief)}</small></td><td><select class="status" data-id="${esc(x.id)}">${['Pending','Processing','Completed','Cancelled'].map(s=>`<option ${x.status===s?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('');
+ tbody.querySelectorAll('select[data-id]').forEach(s=>s.addEventListener('change',async()=>{const {error}=await client.from('enquiries').update({status:s.value}).eq('id',s.dataset.id);say(error?'Update failed: '+error.message:'Status updated.');if(!error)await loadCounts()}));
+ say('Enquiries loaded successfully.');
+}
+async function loadCounts(){const {data,error}=await client.from('enquiries').select('status');if(!error){document.getElementById('totalCount').textContent=data.length;document.getElementById('pendingCount').textContent=data.filter(x=>x.status==='Pending').length;document.getElementById('completedCount').textContent=data.filter(x=>x.status==='Completed').length}}
+document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();const b=document.getElementById('loginButton');b.disabled=true;b.textContent='Signing in...';const {error}=await client.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});b.disabled=false;b.textContent='Sign in';if(error){document.getElementById('loginMessage').textContent='Login failed. Check your email and password.';return}const {data}=await client.auth.getUser();if(!data.user||data.user.id!==OWNER_UID){await client.auth.signOut();document.getElementById('loginMessage').textContent='This account is not authorized.';return}document.getElementById('loginMessage').textContent='';show(true);await load()});
+document.getElementById('refreshButton').addEventListener('click',load);
+document.getElementById('logoutButton').addEventListener('click',async()=>{await client.auth.signOut();show(false);say('You are logged out.')});
+(async()=>{const {data}=await client.auth.getSession();if(data.session){const {data:u}=await client.auth.getUser();if(u.user?.id===OWNER_UID){show(true);await load()}else await client.auth.signOut()}})();
+</script></body></html>

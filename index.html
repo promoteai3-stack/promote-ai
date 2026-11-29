@@ -115,7 +115,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 24px;color:var(--muted);f
     </div>
     <button class="btn" type="submit">Submit enquiry securely <span>→</span></button>
     <div class="message" id="successMessage" role="status" aria-live="polite"></div>
-    <p class="form-note">Demo notice: enquiries are saved only in this browser on this device. They are not sent to PROMOTE AI, and no owner notification is generated yet. Do not enter sensitive information.</p>
+    <p class="form-note">Your enquiry is securely submitted to PROMOTE AI. Please do not enter passwords, bank details or other sensitive information.</p>
    </form>
   </div>
  </div>
@@ -139,10 +139,11 @@ footer{border-top:1px solid var(--line);padding:30px 0 24px;color:var(--muted);f
 </main>
 
 <footer><div class="container">
- <div class="footer-row"><div><div class="footer-brand">PROMOTE<span style="color:var(--cyan)"> AI</span></div><div>Creative promotion for growing businesses.</div></div><div class="footer-links"><a href="#services">Services</a><a href="#contact">Enquiry</a><a href="#faq">FAQ</a></div><div>© <span id="year"></span> PROMOTE AI</div></div>
- <p class="disclaimer">This is an early website demo. Package descriptions and prices are illustrative and must be confirmed before purchase. The enquiry form uses browser-local storage only; it does not transmit customer data to a server. A secure backend, privacy notice, owner notifications and payment provider must be configured before accepting real customer orders.</p>
+ <div class="footer-row"><div><div class="footer-brand">PROMOTE<span style="color:var(--cyan)"> AI</span></div><div>Creative promotion for growing businesses.</div></div><div class="footer-links"><a href="#services">Services</a><a href="#contact">Enquiry</a><a href="#faq">FAQ</a><a href="admin.html">Admin</a></div><div>© <span id="year"></span> PROMOTE AI</div></div>
+ <p class="disclaimer">This is an early website demo. Package descriptions and prices are illustrative and must be confirmed before purchase. Enquiries are submitted to the PROMOTE AI database. Do not submit passwords, bank details or other sensitive information. Prices are illustrative and must be confirmed before purchase.</p>
 </div></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
 const nav=document.getElementById('nav');
@@ -152,16 +153,38 @@ document.querySelectorAll('.choose').forEach(a=>a.addEventListener('click',()=>{
 document.querySelectorAll('.faq button').forEach(btn=>btn.addEventListener('click',()=>{const item=btn.parentElement;item.classList.toggle('open');btn.querySelector('span').textContent=item.classList.contains('open')?'−':'+';}));
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal:not(.visible)').forEach(el=>observer.observe(el));
-document.getElementById('enquiryForm').addEventListener('submit',function(e){
+
+const supabaseClient = window.supabase.createClient("https://knhxikqgdvgrcccubfoo.supabase.co", "sb_publishable_REcVjxVSjw7hF89tgisjaw_kIjgR1Qs");
+document.getElementById('enquiryForm').addEventListener('submit', async function(e){
  e.preventDefault();
- const form=new FormData(this);
- const enquiry={name:form.get('name'),mobile:form.get('mobile'),business:form.get('business'),city:form.get('city'),package:form.get('package'),brief:form.get('brief'),createdAt:new Date().toISOString()};
- const key='promote_ai_demo_enquiries';
- let list=[];try{list=JSON.parse(localStorage.getItem(key)||'[]')}catch(_){}
- list.push(enquiry);localStorage.setItem(key,JSON.stringify(list));
- const msg=document.getElementById('successMessage');msg.style.display='block';msg.textContent='Demo enquiry saved on this device. Thank you! The PROMOTE AI team has not received it yet because the live server connection is not configured.';
- this.reset();
+ const btn=this.querySelector('button[type="submit"]');
+ const msg=document.getElementById('successMessage');
+ btn.disabled=true; btn.textContent='Submitting...';
+ const f=new FormData(this);
+ const enquiry={
+  customer_name:String(f.get('name')||'').trim(),
+  mobile:String(f.get('mobile')||'').trim(),
+  business_name:String(f.get('business')||'').trim(),
+  city_state:String(f.get('city')||'').trim(),
+  package:String(f.get('package')||'').trim(),
+  brief:String(f.get('brief')||'').trim()
+ };
+ try {
+  const {error}=await supabaseClient.from('enquiries').insert([enquiry]);
+  if(error) throw error;
+  msg.style.display='block';
+  msg.textContent='Thank you! Your enquiry has been received by PROMOTE AI.';
+  this.reset();
+ } catch(err) {
+  console.error(err);
+  msg.style.display='block';
+  msg.textContent='Sorry, your enquiry could not be submitted. Please try again later.';
+ } finally {
+  btn.disabled=false;
+  btn.innerHTML='Submit enquiry securely <span>→</span>';
+ }
 });
+
 </script>
 </body>
 </html>
